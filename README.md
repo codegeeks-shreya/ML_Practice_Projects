@@ -7,7 +7,7 @@ It covers core ML algorithms, data analysis, and NLP concepts implemented using 
 ---
 
 ## 📁 Folder Structure
-
+```
 ML_PROJECTS/
 │
 ├── DataAnalytics/
