@@ -1,0 +1,327 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "8c16b791-3014-48f4-b810-1ac2bab18f9e",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Defaulting to user installation because normal site-packages is not writeable\n",
+      "Requirement already satisfied: pysentimiento in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (0.7.3)\n",
+      "Requirement already satisfied: accelerate>=0.27.2 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from pysentimiento) (1.11.0)\n",
+      "Requirement already satisfied: datasets>=2.10.1 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from pysentimiento) (4.4.1)\n",
+      "Requirement already satisfied: emoji>=1.6.1 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from pysentimiento) (2.15.0)\n",
+      "Requirement already satisfied: spacy>=3.5.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from pysentimiento) (3.8.11)\n",
+      "Requirement already satisfied: torch!=2.0.1,>=2.0.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from pysentimiento) (2.9.0)\n",
+      "Requirement already satisfied: transformers>=4.13.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from pysentimiento) (4.57.1)\n",
+      "Requirement already satisfied: numpy>=1.17 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from accelerate>=0.27.2->pysentimiento) (2.3.4)\n",
+      "Requirement already satisfied: packaging>=20.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from accelerate>=0.27.2->pysentimiento) (25.0)\n",
+      "Requirement already satisfied: psutil in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from accelerate>=0.27.2->pysentimiento) (7.1.3)\n",
+      "Requirement already satisfied: pyyaml in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from accelerate>=0.27.2->pysentimiento) (6.0.3)\n",
+      "Requirement already satisfied: huggingface_hub>=0.21.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from accelerate>=0.27.2->pysentimiento) (0.36.0)\n",
+      "Requirement already satisfied: safetensors>=0.4.3 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from accelerate>=0.27.2->pysentimiento) (0.6.2)\n",
+      "Requirement already satisfied: filelock in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from datasets>=2.10.1->pysentimiento) (3.20.0)\n",
+      "Requirement already satisfied: pyarrow>=21.0.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from datasets>=2.10.1->pysentimiento) (22.0.0)\n",
+      "Requirement already satisfied: dill<0.4.1,>=0.3.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from datasets>=2.10.1->pysentimiento) (0.4.0)\n",
+      "Requirement already satisfied: pandas in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from datasets>=2.10.1->pysentimiento) (2.3.3)\n",
+      "Requirement already satisfied: requests>=2.32.2 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from datasets>=2.10.1->pysentimiento) (2.32.5)\n",
+      "Requirement already satisfied: httpx<1.0.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from datasets>=2.10.1->pysentimiento) (0.28.1)\n",
+      "Requirement already satisfied: tqdm>=4.66.3 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from datasets>=2.10.1->pysentimiento) (4.67.1)\n",
+      "Requirement already satisfied: xxhash in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from datasets>=2.10.1->pysentimiento) (3.6.0)\n",
+      "Requirement already satisfied: multiprocess<0.70.19 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from datasets>=2.10.1->pysentimiento) (0.70.18)\n",
+      "Requirement already satisfied: fsspec<=2025.10.0,>=2023.1.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.10.1->pysentimiento) (2025.10.0)\n",
+      "Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.10.1->pysentimiento) (3.13.2)\n",
+      "Requirement already satisfied: anyio in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from httpx<1.0.0->datasets>=2.10.1->pysentimiento) (4.11.0)\n",
+      "Requirement already satisfied: certifi in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from httpx<1.0.0->datasets>=2.10.1->pysentimiento) (2025.10.5)\n",
+      "Requirement already satisfied: httpcore==1.* in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from httpx<1.0.0->datasets>=2.10.1->pysentimiento) (1.0.9)\n",
+      "Requirement already satisfied: idna in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from httpx<1.0.0->datasets>=2.10.1->pysentimiento) (3.11)\n",
+      "Requirement already satisfied: h11>=0.16 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from httpcore==1.*->httpx<1.0.0->datasets>=2.10.1->pysentimiento) (0.16.0)\n",
+      "Requirement already satisfied: typing-extensions>=3.7.4.3 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from huggingface_hub>=0.21.0->accelerate>=0.27.2->pysentimiento) (4.15.0)\n",
+      "Requirement already satisfied: aiohappyeyeballs>=2.5.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.10.1->pysentimiento) (2.6.1)\n",
+      "Requirement already satisfied: aiosignal>=1.4.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.10.1->pysentimiento) (1.4.0)\n",
+      "Requirement already satisfied: attrs>=17.3.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.10.1->pysentimiento) (25.4.0)\n",
+      "Requirement already satisfied: frozenlist>=1.1.1 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.10.1->pysentimiento) (1.8.0)\n",
+      "Requirement already satisfied: multidict<7.0,>=4.5 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.10.1->pysentimiento) (6.7.0)\n",
+      "Requirement already satisfied: propcache>=0.2.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.10.1->pysentimiento) (0.4.1)\n",
+      "Requirement already satisfied: yarl<2.0,>=1.17.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets>=2.10.1->pysentimiento) (1.22.0)\n",
+      "Requirement already satisfied: charset_normalizer<4,>=2 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from requests>=2.32.2->datasets>=2.10.1->pysentimiento) (3.4.4)\n",
+      "Requirement already satisfied: urllib3<3,>=1.21.1 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from requests>=2.32.2->datasets>=2.10.1->pysentimiento) (2.5.0)\n",
+      "Requirement already satisfied: spacy-legacy<3.1.0,>=3.0.11 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from spacy>=3.5.0->pysentimiento) (3.0.12)\n",
+      "Requirement already satisfied: spacy-loggers<2.0.0,>=1.0.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from spacy>=3.5.0->pysentimiento) (1.0.5)\n",
+      "Requirement already satisfied: murmurhash<1.1.0,>=0.28.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from spacy>=3.5.0->pysentimiento) (1.0.15)\n",
+      "Requirement already satisfied: cymem<2.1.0,>=2.0.2 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from spacy>=3.5.0->pysentimiento) (2.0.13)\n",
+      "Requirement already satisfied: preshed<3.1.0,>=3.0.2 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from spacy>=3.5.0->pysentimiento) (3.0.12)\n",
+      "Requirement already satisfied: thinc<8.4.0,>=8.3.4 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from spacy>=3.5.0->pysentimiento) (8.3.10)\n",
+      "Requirement already satisfied: wasabi<1.2.0,>=0.9.1 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from spacy>=3.5.0->pysentimiento) (1.1.3)\n",
+      "Requirement already satisfied: srsly<3.0.0,>=2.4.3 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from spacy>=3.5.0->pysentimiento) (2.5.2)\n",
+      "Requirement already satisfied: catalogue<2.1.0,>=2.0.6 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from spacy>=3.5.0->pysentimiento) (2.0.10)\n",
+      "Requirement already satisfied: weasel<0.5.0,>=0.4.2 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from spacy>=3.5.0->pysentimiento) (0.4.3)\n",
+      "Requirement already satisfied: typer-slim<1.0.0,>=0.3.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from spacy>=3.5.0->pysentimiento) (0.20.0)\n",
+      "Requirement already satisfied: pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from spacy>=3.5.0->pysentimiento) (2.12.4)\n",
+      "Requirement already satisfied: jinja2 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from spacy>=3.5.0->pysentimiento) (3.1.6)\n",
+      "Requirement already satisfied: setuptools in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from spacy>=3.5.0->pysentimiento) (80.9.0)\n",
+      "Requirement already satisfied: annotated-types>=0.6.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4->spacy>=3.5.0->pysentimiento) (0.7.0)\n",
+      "Requirement already satisfied: pydantic-core==2.41.5 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4->spacy>=3.5.0->pysentimiento) (2.41.5)\n",
+      "Requirement already satisfied: typing-inspection>=0.4.2 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4->spacy>=3.5.0->pysentimiento) (0.4.2)\n",
+      "Requirement already satisfied: blis<1.4.0,>=1.3.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from thinc<8.4.0,>=8.3.4->spacy>=3.5.0->pysentimiento) (1.3.3)\n",
+      "Requirement already satisfied: confection<1.0.0,>=0.0.1 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from thinc<8.4.0,>=8.3.4->spacy>=3.5.0->pysentimiento) (0.1.5)\n",
+      "Requirement already satisfied: colorama in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from tqdm>=4.66.3->datasets>=2.10.1->pysentimiento) (0.4.6)\n",
+      "Requirement already satisfied: click>=8.0.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from typer-slim<1.0.0,>=0.3.0->spacy>=3.5.0->pysentimiento) (8.3.0)\n",
+      "Requirement already satisfied: cloudpathlib<1.0.0,>=0.7.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from weasel<0.5.0,>=0.4.2->spacy>=3.5.0->pysentimiento) (0.23.0)\n",
+      "Requirement already satisfied: smart-open<8.0.0,>=5.2.1 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from weasel<0.5.0,>=0.4.2->spacy>=3.5.0->pysentimiento) (7.5.0)\n",
+      "Requirement already satisfied: wrapt in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from smart-open<8.0.0,>=5.2.1->weasel<0.5.0,>=0.4.2->spacy>=3.5.0->pysentimiento) (2.0.1)\n",
+      "Requirement already satisfied: sympy>=1.13.3 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from torch!=2.0.1,>=2.0.0->pysentimiento) (1.14.0)\n",
+      "Requirement already satisfied: networkx>=2.5.1 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from torch!=2.0.1,>=2.0.0->pysentimiento) (3.5)\n",
+      "Requirement already satisfied: mpmath<1.4,>=1.1.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from sympy>=1.13.3->torch!=2.0.1,>=2.0.0->pysentimiento) (1.3.0)\n",
+      "Requirement already satisfied: regex!=2019.12.17 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from transformers>=4.13.0->pysentimiento) (2025.11.3)\n",
+      "Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from transformers>=4.13.0->pysentimiento) (0.22.1)\n",
+      "Requirement already satisfied: sniffio>=1.1 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from anyio->httpx<1.0.0->datasets>=2.10.1->pysentimiento) (1.3.1)\n",
+      "Requirement already satisfied: MarkupSafe>=2.0 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from jinja2->spacy>=3.5.0->pysentimiento) (3.0.3)\n",
+      "Requirement already satisfied: python-dateutil>=2.8.2 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from pandas->datasets>=2.10.1->pysentimiento) (2.9.0.post0)\n",
+      "Requirement already satisfied: pytz>=2020.1 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from pandas->datasets>=2.10.1->pysentimiento) (2025.2)\n",
+      "Requirement already satisfied: tzdata>=2022.7 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from pandas->datasets>=2.10.1->pysentimiento) (2025.2)\n",
+      "Requirement already satisfied: six>=1.5 in c:\\users\\asus\\appdata\\roaming\\python\\python313\\site-packages (from python-dateutil>=2.8.2->pandas->datasets>=2.10.1->pysentimiento) (1.17.0)\n"
+     ]
+    }
+   ],
+   "source": [
+    "! pip install pysentimiento"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "c7156e37-e075-400e-8fe1-67b647e0e162",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "C:\\Users\\Asus\\AppData\\Roaming\\Python\\Python313\\site-packages\\tqdm\\auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html\n",
+      "  from .autonotebook import tqdm as notebook_tqdm\n"
+     ]
+    }
+   ],
+   "source": [
+    "from pysentimiento import create_analyzer\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "eb8cfe00-bd1e-4524-984c-ca20da4911b7",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "C:\\Users\\Asus\\AppData\\Roaming\\Python\\Python313\\site-packages\\huggingface_hub\\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\\Users\\Asus\\.cache\\huggingface\\hub\\models--finiteautomata--bertweet-base-emotion-analysis. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.\n",
+      "To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development\n",
+      "  warnings.warn(message)\n",
+      "Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`\n",
+      "Error while downloading from https://huggingface.co/finiteautomata/bertweet-base-emotion-analysis/resolve/main/model.safetensors: HTTPSConnectionPool(host='cas-bridge.xethub.hf.co', port=443): Read timed out.\n",
+      "Trying to resume download...\n"
+     ]
+    }
+   ],
+   "source": [
+    "emotions = create_analyzer(task = 'emotion',lang = \"en\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "d7377ea1-195c-4b2b-a136-0c57100f9cf6",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "AnalyzerOutput(output=sadness, probas={sadness: 0.746, fear: 0.198, others: 0.037, joy: 0.006, disgust: 0.006, surprise: 0.004, anger: 0.003})"
+      ]
+     },
+     "execution_count": 5,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "emotions.predict(\"i am not feeling well.\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "c44e1578-5d3e-4c3f-af23-0c171e9e29ae",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "AnalyzerOutput(output=others, probas={others: 0.544, anger: 0.303, disgust: 0.115, joy: 0.016, sadness: 0.008, fear: 0.008, surprise: 0.007})"
+      ]
+     },
+     "execution_count": 6,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "emotions.predict(\"Kill them\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "2551429f-e9ae-419b-832c-b2a92c8294a7",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def emotion_detect(text):\n",
+    "    emotion = create_analyzer(task = \"emotion\" , lang = \"en\")\n",
+    "    result = emotion.predict(text)\n",
+    "    return result.output\n",
+    "    "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "859f186d-488b-49a3-bf01-e21b9854b459",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "'fear'"
+      ]
+     },
+     "execution_count": 8,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "emotion_detect(\"i am scared of learning maths\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "a284bf5d-f43b-43db-869b-8a356c5a1f0b",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "'joy'"
+      ]
+     },
+     "execution_count": 11,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "emotion_detect(\"i love reading novels.\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "765a4817-2c1e-4208-ac5c-a4f7059b01f1",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "hatespeech = create_analyzer(task = \"hate_speech\",lang = \"en\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "7b7c029e-1c3e-49fc-a770-ad089b0ee185",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "[]"
+      ]
+     },
+     "execution_count": 15,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "hatespeech.predict(\"i love reading novels\").output"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "id": "7cce6027-3b44-4792-bb22-5866e9d3b4a0",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "result3 = hatespeech.predict(\"i hate eating apples, that's why i don't want to sit with apple sellers.\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "id": "12f6e6f5-55de-44a8-b562-464ed3d8db1d",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "('hateful', 0.033433105796575546)"
+      ]
+     },
+     "execution_count": 19,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "next(iter(result3.probas.items()))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "3d1134a7-33ab-4771-bf1e-48e88906c1a6",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "python313",
+   "language": "python",
+   "name": "python313"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.7"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
